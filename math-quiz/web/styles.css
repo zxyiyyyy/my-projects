@@ -270,3 +270,586 @@ body {
 .review-list li.bad {
   color: var(--bad);
 }
+
+/* ============================================================
+ * 2026-12 新增：数学能力提升首页、题型选择、数独
+ * ============================================================ */
+
+[hidden] {
+  display: none !important;
+}
+
+.app.wide {
+  max-width: 940px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--primary);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 首页：模块卡片 ---------- */
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.16);
+}
+
+.game-card h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.game-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.game-icon.ops {
+  font-size: 12px;
+  letter-spacing: -0.5px;
+}
+
+.game-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e8f0fe;
+  color: var(--primary);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.game-go {
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.game-card.soon {
+  opacity: 0.62;
+  cursor: default;
+}
+
+.game-card.soon:hover {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.game-card.soon .game-go {
+  color: var(--muted);
+}
+
+.hub-foot {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- 表单区块 ---------- */
+
+.field {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.field legend {
+  padding: 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.kind-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.kind-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.kind-item:hover {
+  border-color: var(--primary);
+}
+
+.kind-item b {
+  display: block;
+  font-weight: 600;
+}
+
+.kind-item small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.op-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 6px 14px;
+}
+
+.op-grid label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.row-label {
+  min-width: 70px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.switch {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.chip-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.diff-row .chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  line-height: 1.3;
+}
+
+.chip small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chip.active small {
+  color: #dbeafe;
+}
+
+/* ---------- 答题区 ---------- */
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.progress {
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.problem-text {
+  font-size: 17px;
+  line-height: 1.75;
+  text-align: left;
+}
+
+/* 应用题文字较长，缩小字号并左对齐 */
+.problem.long {
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-align: left;
+  line-height: 1.9;
+}
+
+#question-count {
+  width: 88px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.answer-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.answer-row .btn {
+  width: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.actions .btn {
+  width: auto;
+  white-space: nowrap;
+}
+
+.answer-row {
+  display: flex;
+  gap: 10px;
+}
+
+.answer-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.choice-row {
+  display: flex;
+  gap: 12px;
+}
+
+.choice-btn {
+  flex: 1;
+  padding: 16px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.choice-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.feedback.ok {
+  color: var(--ok);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions.left {
+  justify-content: flex-start;
+  margin-top: 14px;
+}
+
+.btn.ghost {
+  background: #fff;
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.btn.ghost:hover {
+  border-color: var(--primary);
+}
+
+/* ---------- 数独 ---------- */
+
+.sudoku-meta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.sudoku-meta b {
+  color: var(--text);
+}
+
+.sudoku-loading {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sudoku-grid {
+  --size: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  gap: 0;
+  width: min(460px, 100%);
+  margin: 0 auto 16px;
+  padding: 0;
+  background: #fff;
+  border: 3px solid #94a3b8;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sudoku-grid.loading {
+  opacity: 0.4;
+}
+
+.sudoku-grid .cell {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(14px, 2.6vw, 21px);
+  font-weight: 600;
+  color: var(--primary);
+  background: #fff;
+  border: none;
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.sudoku-grid .cell.given {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.sudoku-grid .cell.box-right {
+  border-right: 3px solid #94a3b8;
+}
+
+.sudoku-grid .cell.box-bottom {
+  border-bottom: 3px solid #94a3b8;
+}
+
+.sudoku-grid .cell.same {
+  background: #eff4ff;
+}
+
+.sudoku-grid .cell.selected {
+  background: #dbeafe;
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.sudoku-grid .cell.conflict {
+  color: var(--bad);
+  background: #fef2f2;
+}
+
+.sudoku-grid .cell.wrong {
+  background: #fee2e2;
+  color: var(--bad);
+}
+
+.sudoku-grid .cell.hinted {
+  color: var(--ok);
+}
+
+.sudoku-keypad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sudoku-keypad .key {
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.sudoku-keypad .key:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.sudoku-keypad .key-clear {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------- 24 点 ---------- */
+.game24 {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.game24-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 470px;
+  margin: 16px auto 10px;
+}
+
+.card24 {
+  aspect-ratio: 1 / 1;
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .06);
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+
+.card24:hover:not(.used) {
+  transform: translateY(-2px);
+  border-color: #93b4f6;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, .16);
+}
+
+.card24.used {
+  color: #c2ccd8;
+  background: #f6f8fb;
+  border-style: dashed;
+  box-shadow: none;
+  cursor: default;
+  transform: none;
+}
+
+.expr-box {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.expr-label {
+  flex: 0 0 auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.expr {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.expr.placeholder {
+  font-size: 15px;
+  font-weight: 400;
+  color: #93a1b3;
+}
+
+.tok-num {
+  color: var(--primary);
+}
+
+.tok-op {
+  margin: 0 3px;
+  color: var(--muted);
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 470px;
+  margin: 12px auto 6px;
+}
+
+.game24 .actions {
+  margin-top: 16px;
+}
+
+.game24 .actions .btn {
+  flex: 1 1 0;
+}
+
+.key {
+  padding: 11px 0;
+  font-family: inherit;
+  font-size: 17px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.key:hover {
+  color: var(--primary);
+  border-color: #93b4f6;
+}
+
+.key-clear {
+  font-size: 15px;
+}

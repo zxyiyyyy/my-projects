@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>24 点 · 数学能力提升</title>
+  <link rel="stylesheet" href="styles.css?v=20261203b" />
+</head>
+<body>
+  <div class="app wide">
+    <header class="header">
+      <a class="back-link" href="index.html">← 数学能力提升</a>
+      <h1>24 点</h1>
+      <p class="subtitle">四张牌，每个数字恰好用一次，用 + − × ÷ 和括号算出 24。</p>
+    </header>
+
+    <section class="card game24">
+      <div class="row">
+        <span class="row-label">难度</span>
+        <div class="chip-row" id="level-row">
+          <button class="chip" type="button" data-level="easy">入门 <small>1–9 只用加减</small></button>
+          <button class="chip active" type="button" data-level="normal">标准 <small>1–10 四则运算</small></button>
+          <button class="chip" type="button" data-level="hard">挑战 <small>1–13 必须用除法</small></button>
+        </div>
+      </div>
+
+      <div class="game24-board" id="board"></div>
+
+      <div class="expr-box">
+        <span class="expr-label">算式</span>
+        <div class="expr" id="expr-text">点牌和运算符组成算式</div>
+      </div>
+
+      <div class="pad" id="pad">
+        <button class="key" type="button" data-op="+">+</button>
+        <button class="key" type="button" data-op="-">−</button>
+        <button class="key" type="button" data-op="*">×</button>
+        <button class="key" type="button" data-op="/">÷</button>
+        <button class="key" type="button" data-op="(">(</button>
+        <button class="key" type="button" data-op=")">)</button>
+        <button class="key" type="button" data-op="back">退格</button>
+        <button class="key key-clear" type="button" data-op="clear">清空</button>
+      </div>
+
+      <p class="feedback" id="feedback" hidden></p>
+
+      <div class="actions">
+        <button class="btn primary" type="button" id="submit-btn">提交</button>
+        <button class="btn" type="button" id="hint-btn">提示</button>
+        <button class="btn" type="button" id="answer-btn">看答案</button>
+        <button class="btn ghost" type="button" id="new-btn">换一题</button>
+      </div>
+
+      <p class="sudoku-meta">
+        用时 <b id="timer">00:00</b>
+        · 已解出 <b id="solved">0</b> 题
+        · 连对 <b id="streak">0</b>
+      </p>
+    </section>
+
+    <p class="hub-foot">规则提示：每个数字只能用一次；中间结果可以是负数或分数；提交时会把结果算成分数再比较。</p>
+  </div>
+  <script src="game24.js?v=20261203b"></script>
+</body>
+</html>

@@ -3,80 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>小学生四则运算练习</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>数学能力提升</title>
+  <link rel="stylesheet" href="styles.css?v=20261203b" />
 </head>
 <body>
-  <div class="app">
+  <div class="app wide">
     <header class="header">
-      <h1>小学生四则运算练习</h1>
+      <h1>数学能力提升</h1>
+      <p class="subtitle">选一个模块开始练习：四则运算练算理、数独练推理、24 点练数感与凑数策略。</p>
     </header>
 
-    <section id="setup-view" class="card">
-      <h2>开始练习</h2>
-      <fieldset class="ops-field">
-        <legend>选择运算（可多选）</legend>
-        <label><input type="checkbox" name="op" value="+" checked /> 加法 +</label>
-        <label><input type="checkbox" name="op" value="-" checked /> 减法 −</label>
-        <label><input type="checkbox" name="op" value="*" checked /> 乘法 ×</label>
-        <label><input type="checkbox" name="op" value="/" /> 除法 ÷</label>
-      </fieldset>
-      <label class="bracket-row">
-        <input type="checkbox" id="bracket-toggle" />
-        包含小括号（括号内必须是正整数，可含加减乘除）
-      </label>
-      <div class="count-row">
-        <label for="question-count">题目数量</label>
-        <input id="question-count" type="number" min="1" max="100" value="10" />
-        <span class="hint">1–100 题</span>
-      </div>
-      <div class="count-presets" role="group" aria-label="快捷数量">
-        <button type="button" class="chip" data-count="5">5 题</button>
-        <button type="button" class="chip" data-count="10">10 题</button>
-        <button type="button" class="chip" data-count="20">20 题</button>
-        <button type="button" class="chip" data-count="50">50 题</button>
-        <button type="button" class="chip" data-count="100">100 题</button>
-      </div>
-      <p id="setup-error" class="error" hidden></p>
-      <button id="start-btn" type="button" class="btn primary">开始出题</button>
-    </section>
+    <div class="hub-grid">
+      <a class="game-card" href="arithmetic.html">
+        <span class="game-icon ops">＋−×÷</span>
+        <h2>四则运算</h2>
+        <p>直接计算、填空求缺数、比较大小、生活应用题，可自选运算、难度与题量。</p>
+        <span class="game-go">开始练习 →</span>
+      </a>
 
-    <section id="quiz-view" class="card" hidden>
-      <div class="progress">
-        <span id="progress-text">第 1 / 10 题</span>
-        <div class="progress-bar" aria-hidden="true">
-          <div id="progress-fill"></div>
-        </div>
-      </div>
-      <p class="problem" id="problem-text">1 + 2 × 3 = ?</p>
-      <div class="answer-row">
-        <label for="answer-input">你的答案</label>
-        <input id="answer-input" type="number" inputmode="numeric" autocomplete="off" />
-      </div>
-      <p id="feedback" class="feedback" hidden></p>
-      <button id="submit-btn" type="button" class="btn primary">提交</button>
-    </section>
+      <a class="game-card" href="sudoku.html">
+        <span class="game-icon">▦</span>
+        <h2>数独</h2>
+        <p>4×4 入门、6×6 进阶、9×9 标准，题目保证唯一解，支持提示、查错与计时。</p>
+        <span class="game-go">开始挑战 →</span>
+      </a>
 
-    <section id="result-view" class="card" hidden>
-      <h2>练习结果</h2>
-      <div class="stats">
-        <div class="stat">
-          <span class="stat-value" id="stat-correct">0</span>
-          <span class="stat-label">答对题数</span>
-        </div>
-        <div class="stat">
-          <span class="stat-value" id="stat-total">0</span>
-          <span class="stat-label">总题数</span>
-        </div>
-        <div class="stat highlight">
-          <span class="stat-value" id="stat-rate">0%</span>
-          <span class="stat-label">正确率</span>
-        </div>
-      </div>
-      <ul id="review-list" class="review-list"></ul>
-      <button id="retry-btn" type="button" class="btn primary">再练一次</button>
-    </section>
+      <a class="game-card" href="game24.html">
+        <span class="game-icon">24</span>
+        <h2>24 点</h2>
+        <p>四张牌凑 24：入门只用加减、标准四则运算、挑战必须用除法；支持提示、看答案与计时。</p>
+        <span class="game-go">开始速算 →</span>
+      </a>
+    </div>
+
+    <p class="hub-foot">更多模块规划中：数字华容道、算式填空接力、口算计时赛。</p>
   </div>
-  <script src="app.js?v=20261126d"></script>
 </body>
 </html>

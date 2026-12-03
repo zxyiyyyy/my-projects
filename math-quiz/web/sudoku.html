@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数独 · 数学能力提升</title>
+  <link rel="stylesheet" href="styles.css?v=20261203" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <a class="back-link" href="index.html">← 数学能力提升</a>
+      <h1>数独</h1>
+      <p class="subtitle">每行、每列、每个粗线宫格内的数字不重复</p>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <span class="row-label">难度</span>
+        <div class="chip-row level-row">
+          <button type="button" class="chip active" data-level="easy">4×4 入门</button>
+          <button type="button" class="chip" data-level="medium">6×6 进阶</button>
+          <button type="button" class="chip" data-level="hard">9×9 标准</button>
+        </div>
+      </div>
+
+      <div class="sudoku-meta">
+        <span>用时 <b id="sudoku-timer">00:00</b></span>
+        <span>提示 <b id="sudoku-hints">0</b> 次</span>
+        <span id="sudoku-progress">已填 0 / 0</span>
+      </div>
+
+      <div id="sudoku-loading" class="sudoku-loading" hidden>正在生成题目…</div>
+      <div id="sudoku-grid" class="sudoku-grid" role="grid" aria-label="数独棋盘"></div>
+
+      <div id="sudoku-keypad" class="sudoku-keypad"></div>
+
+      <div class="actions left">
+        <button type="button" id="sudoku-hint" class="btn ghost">提示一格</button>
+        <button type="button" id="sudoku-check" class="btn ghost">检查</button>
+        <button type="button" id="sudoku-new" class="btn primary">换一题</button>
+      </div>
+
+      <p id="sudoku-msg" class="feedback" hidden></p>
+    </section>
+  </div>
+
+  <script src="sudoku.js?v=20261203"></script>
+</body>
+</html>

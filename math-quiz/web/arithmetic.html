@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>四则运算练习 · 数学能力提升</title>
+  <link rel="stylesheet" href="styles.css?v=20261203" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <a class="back-link" href="index.html">← 数学能力提升</a>
+      <h1>四则运算练习</h1>
+      <p class="subtitle">在线出题、自动判分、错题回顾</p>
+    </header>
+
+    <section id="setup-view" class="card">
+      <h2>开始练习</h2>
+
+      <fieldset class="field">
+        <legend>选择题型（可多选）</legend>
+        <div class="kind-grid">
+          <label class="kind-item">
+            <input type="checkbox" name="kind" value="calc" checked />
+            <span><b>直接计算</b><small>如 12 × 3 − 5 = ?</small></span>
+          </label>
+          <label class="kind-item">
+            <input type="checkbox" name="kind" value="blank" checked />
+            <span><b>填空求缺数</b><small>如 6 × □ = 42</small></span>
+          </label>
+          <label class="kind-item">
+            <input type="checkbox" name="kind" value="compare" checked />
+            <span><b>比较大小</b><small>如 3 + 4 × 2 ○ 12 − 1</small></span>
+          </label>
+          <label class="kind-item">
+            <input type="checkbox" name="kind" value="word" checked />
+            <span><b>生活应用题</b><small>购物、平均分、还剩多少</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>选择运算（可多选）</legend>
+        <div class="op-grid">
+          <label><input type="checkbox" name="op" value="+" checked /><span>加法 +</span></label>
+          <label><input type="checkbox" name="op" value="-" checked /><span>减法 −</span></label>
+          <label><input type="checkbox" name="op" value="*" checked /><span>乘法 ×</span></label>
+          <label><input type="checkbox" name="op" value="/" /><span>除法 ÷</span></label>
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <span class="row-label">难度</span>
+        <div class="chip-row diff-row">
+          <button type="button" class="chip" data-diff="easy">简单<small>10 以内</small></button>
+          <button type="button" class="chip active" data-diff="medium">中等<small>20 以内</small></button>
+          <button type="button" class="chip" data-diff="hard">挑战<small>100 以内</small></button>
+        </div>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="bracket-toggle" />
+        <span>包含小括号（括号内必须是正整数，可含加减乘除）</span>
+      </label>
+
+      <div class="row">
+        <span class="row-label">题目数量</span>
+        <input type="number" id="question-count" min="1" max="100" step="1" value="10" />
+        <span class="hint">1–100 题</span>
+      </div>
+
+      <div class="chip-row count-presets">
+        <button type="button" class="chip" data-count="5">5 题</button>
+        <button type="button" class="chip active" data-count="10">10 题</button>
+        <button type="button" class="chip" data-count="20">20 题</button>
+        <button type="button" class="chip" data-count="50">50 题</button>
+        <button type="button" class="chip" data-count="100">100 题</button>
+      </div>
+
+      <button type="button" id="start-btn" class="btn primary">开始出题</button>
+      <p id="setup-error" class="feedback error" hidden></p>
+    </section>
+
+    <section id="quiz-view" class="card" hidden>
+      <div class="progress-head">
+        <span id="progress-text">第 1 / 10 题</span>
+      </div>
+      <div class="progress"><div id="progress-fill" class="progress-fill" style="width: 10%"></div></div>
+
+      <div id="problem-text" class="problem">12 × 3 − 5 = ?</div>
+
+      <div id="answer-row" class="answer-row">
+        <input type="text" id="answer-input" inputmode="numeric" autocomplete="off" placeholder="输入答案" />
+        <button type="button" id="submit-btn" class="btn primary">提交</button>
+      </div>
+
+      <div id="choice-row" class="choice-row" hidden>
+        <button type="button" class="choice-btn" data-value="&gt;">&gt;</button>
+        <button type="button" class="choice-btn" data-value="=">=</button>
+        <button type="button" class="choice-btn" data-value="&lt;">&lt;</button>
+      </div>
+
+      <p id="feedback" class="feedback" hidden></p>
+    </section>
+
+    <section id="result-view" class="card" hidden>
+      <h2>练习结果</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="stat-correct">—</div>
+          <div class="stat-label">答对题数</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="stat-total">—</div>
+          <div class="stat-label">总题数</div>
+        </div>
+        <div class="stat highlight">
+          <div class="stat-value" id="stat-rate">—</div>
+          <div class="stat-label">正确率</div>
+        </div>
+      </div>
+      <ul id="review-list" class="review-list"></ul>
+      <div class="actions">
+        <button type="button" id="retry-btn" class="btn primary">再练一次</button>
+        <button type="button" id="home-btn" class="btn ghost">返回首页</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js?v=20261203"></script>
+</body>
+</html>
