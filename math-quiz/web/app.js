@@ -509,6 +509,15 @@ function showResults() {
   statRate.textContent = `${rate}%`;
 
   reviewList.replaceChildren();
+  const head = document.createElement("li");
+  head.className = "rv-head";
+  ["", "题目", "你的答案", "正确答案"].forEach((text) => {
+    const cell = document.createElement("span");
+    cell.textContent = text;
+    head.appendChild(cell);
+  });
+  reviewList.appendChild(head);
+
   session.problems.forEach((problem, i) => {
     const result = session.results[i];
     const li = document.createElement("li");
@@ -521,17 +530,15 @@ function showResults() {
     expr.className = "rv-expr";
     expr.textContent = problem.review;
 
-    const ans = document.createElement("span");
-    ans.className = "rv-ans";
     const yours = document.createElement("span");
-    yours.className = "rv-yours";
-    yours.textContent = `你的 ${result.userAnswer}`;
-    const right = document.createElement("span");
-    right.className = "rv-right";
-    right.textContent = `正确 ${problem.answer}`;
-    ans.append(yours, right);
+    yours.className = "rv-num rv-yours";
+    yours.textContent = String(result.userAnswer);
 
-    li.append(mark, expr, ans);
+    const right = document.createElement("span");
+    right.className = "rv-num rv-right";
+    right.textContent = String(problem.answer);
+
+    li.append(mark, expr, yours, right);
     reviewList.appendChild(li);
   });
 
