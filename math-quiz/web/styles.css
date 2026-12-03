@@ -853,3 +853,111 @@ body {
 .key-clear {
   font-size: 15px;
 }
+
+/* ---------- 2026-12 调整：运算选择只留符号；结果页答案并排对比 ---------- */
+.op-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.op-grid label {
+  justify-content: center;
+  padding: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.op-grid label:has(input:checked) {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+
+.op-grid label input {
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.op-char {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--text);
+}
+
+.op-grid label:has(input:checked) .op-char {
+  color: var(--primary);
+}
+
+.review-list li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.rv-mark {
+  font-weight: 700;
+}
+
+.rv-expr {
+  min-width: 0;
+  color: var(--text);
+}
+
+.rv-ans {
+  display: inline-flex;
+  gap: 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rv-yours {
+  color: var(--bad);
+}
+
+.rv-right {
+  color: var(--ok);
+}
+
+.review-list li.ok .rv-yours {
+  color: var(--muted);
+}
+
+@media (max-width: 430px) {
+  .op-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .review-list li {
+    grid-template-columns: 16px minmax(0, 1fr);
+  }
+
+  .rv-ans {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+.op-grid label {
+  position: relative;
+}
+
+.op-grid label input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.op-grid label:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.op-char {
+  font-size: 26px;
+  font-weight: 600;
+}

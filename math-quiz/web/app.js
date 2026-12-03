@@ -513,8 +513,25 @@ function showResults() {
     const result = session.results[i];
     const li = document.createElement("li");
     li.className = result.correct ? "ok" : "bad";
-    const mark = result.correct ? "✓" : "✗";
-    li.textContent = `${mark} ${problem.review}（你的答案：${result.userAnswer}）`;
+    const mark = document.createElement("span");
+    mark.className = "rv-mark";
+    mark.textContent = result.correct ? "✓" : "✗";
+
+    const expr = document.createElement("span");
+    expr.className = "rv-expr";
+    expr.textContent = problem.review;
+
+    const ans = document.createElement("span");
+    ans.className = "rv-ans";
+    const yours = document.createElement("span");
+    yours.className = "rv-yours";
+    yours.textContent = `你的 ${result.userAnswer}`;
+    const right = document.createElement("span");
+    right.className = "rv-right";
+    right.textContent = `正确 ${problem.answer}`;
+    ans.append(yours, right);
+
+    li.append(mark, expr, ans);
     reviewList.appendChild(li);
   });
 
