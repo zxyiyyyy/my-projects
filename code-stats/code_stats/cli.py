@@ -137,22 +137,23 @@ def _parse_languages(raw: str | None, *, course: bool) -> set[str] | None:
 
 
 def _format_table(
-    rows: list[tuple[str, int, int, int, int]],
+    rows: list[tuple[str, int, int, int, int, int]],
     *,
     title: str | None = None,
     include_total: bool = False,
 ) -> str:
+    """Render (language, files, blank, comment, code, functions) rows."""
     if include_total:
-        headers = ("Language", "Files", "Blank", "Comment", "Code", "Total")
+        headers = ("Language", "Files", "Blank", "Comment", "Code", "Funcs", "Total")
         widths = [len(h) for h in headers]
 
-        def project_row(row: tuple[str, int, int, int, int]) -> tuple[str, int, int, int, int, int]:
-            return row[0], row[1], row[2], row[3], row[4], row[2] + row[3] + row[4]
+        def project_row(row: tuple[str, int, int, int, int, int]) -> tuple[str, ...]:
+            return row[0], row[1], row[2], row[3], row[4], row[5], row[2] + row[3] + row[4]
     else:
-        headers = ("Language", "Files", "Blank", "Comment", "Code")
+        headers = ("Language", "Files", "Blank", "Comment", "Code", "Funcs")
         widths = [len(h) for h in headers]
 
-        def project_row(row: tuple[str, int, int, int, int]) -> tuple[str, int, int, int, int]:
+        def project_row(row: tuple[str, int, int, int, int, int]) -> tuple[str, ...]:
             return row
 
     for row in rows:
@@ -173,20 +174,23 @@ def _format_table(
 
 
 def render_course_text(project, allowed_languages: set[str]) -> str:
-    rows: list[tuple[str, int, int, int, int]] = []
+    rows: list[tuple[str, int, int, int, int, int]] = []
     total = LanguageStats("SUM")
 
     for language in COURSE_LANGUAGES:
         if language not in allowed_languages:
             continue
         stats = project.by_language.get(language, LanguageStats(language))
-        rows.append((language, stats.files, stats.blank, stats.comment, stats.code))
+        rows.append((language, stats.files, stats.blank, stats.comment, stats.code,
+                     stats.functions))
         total.files += stats.files
         total.blank += stats.blank
         total.comment += stats.comment
         total.code += stats.code
+        total.functions += stats.functions
 
-    rows.append(("SUM", total.files, total.blank, total.comment, total.code))
+    rows.append(("SUM", total.files, total.blank, total.comment, total.code,
+                 total.functions))
     return _format_table(rows)
 
 
@@ -201,6 +205,7 @@ def render_text(project, *, by_file: bool = False) -> str:
                 stats.blank,
                 stats.comment,
                 stats.code,
+                stats.functions,
             )
             for stats in project.by_language.values()
         ),
@@ -215,7 +220,7 @@ def render_text(project, *, by_file: bool = False) -> str:
     total = project.total
     lines.append("")
     lines.append(
-        f"SUM: {total.files} files | blank {total.blank} | comment {total.comment} | code {total.code} | total {total.total}"
+        f"SUM: {total.files} files | blank {total.blank} | comment {total.comment} | code {total.code} | funcs {total.functions} | total {total.total}"
     )
 
     if project.skipped_files:
@@ -233,6 +238,7 @@ def render_text(project, *, by_file: bool = False) -> str:
                     stats.blank,
                     stats.comment,
                     stats.code,
+                    stats.functions,
                 )
                 for stats in project.by_file
             ),
@@ -241,7 +247,9 @@ def render_text(project, *, by_file: bool = False) -> str:
         lines.append(_format_table(file_rows, title="Per-file statistics", include_total=True))
         lines.append("")
         for stats in sorted(project.by_file, key=lambda s: s.path.lower()):
-            lines.append(f"{stats.path}: {stats.code} code / {stats.total} total")
+            lines.append(
+                f"{stats.path}: {stats.code} code / {stats.functions} funcs / {stats.total} total"
+            )
 
     return "\n".join(lines)
 
@@ -253,6 +261,7 @@ def render_json(project, *, by_file: bool = False) -> str:
             "blank": project.total.blank,
             "comment": project.total.comment,
             "code": project.total.code,
+            "functions": project.total.functions,
             "total": project.total.total,
             "skipped_files": project.skipped_files,
             "unknown_files": project.unknown_files,
@@ -263,6 +272,7 @@ def render_json(project, *, by_file: bool = False) -> str:
                 "blank": stats.blank,
                 "comment": stats.comment,
                 "code": stats.code,
+                "functions": stats.functions,
                 "total": stats.total,
             }
             for name, stats in sorted(project.by_language.items(), key=lambda item: item[0].lower())
@@ -276,6 +286,7 @@ def render_json(project, *, by_file: bool = False) -> str:
                 "blank": stats.blank,
                 "comment": stats.comment,
                 "code": stats.code,
+                "functions": stats.functions,
                 "total": stats.total,
             }
             for stats in sorted(project.by_file, key=lambda s: s.path.lower())

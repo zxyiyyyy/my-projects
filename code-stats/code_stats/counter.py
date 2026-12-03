@@ -82,6 +82,13 @@ _FUNC_PATTERNS = {
 }
 
 
+# Control-flow lines such as "else if (...)" must not be mistaken for definitions.
+_NOT_A_FUNCTION = re.compile(
+    r"^(?:else\b|if\b|for\b|while\b|switch\b|catch\b|return\b|do\b|case\b|try\b|"
+    r"namespace\b|class\b|struct\b|enum\b|typedef\b|using\b)"
+)
+
+
 def _count_functions(content: str, language_name: str) -> int:
     """Roughly count function definitions in a file."""
     name = language_name.lower()
@@ -100,6 +107,8 @@ def _count_functions(content: str, language_name: str) -> int:
     for line in content.splitlines():
         stripped = line.strip()
         if not stripped or stripped.startswith(("//", "#", "*", "/*")):
+            continue
+        if _NOT_A_FUNCTION.match(stripped):
             continue
         if pattern.match(line):
             count += 1

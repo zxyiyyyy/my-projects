@@ -1,11 +1,15 @@
 # code-stats
 
-命令行代码量统计工具。作业模式下只统计 C、C++、Java、Python，输出 Files / Blank / Comment / Code，最后一行为 SUM。
+命令行代码量统计工具。作业模式下统计 C、C++、C#、Java、Python，输出 Files / Blank / Comment / Code / Funcs 五列，最后一行为 SUM。
+
+其中 Funcs（函数个数）是按行首的定义形态做的近似统计：C/C++ 识别「返回类型 + 函数名 + 参数表」，Java/C# 额外允许修饰符，Python 识别 `def`；`else if (...)`、`if (...)` 这类控制语句会被排除。需要精确数字时应以语言自带工具（如 `clang -Xclang -ast-dump`、`pylint`）为准。
+
+`--csv` / `--excel` 导出的表格在「注释行数」之后多一列「函数个数」，并附带每文件代码行的最大值、最小值、均值与中位数；`--json` 的 `summary`、`languages`、`files` 三个对象也都有 `functions` 字段。图形界面（`code_stats_gui.py`）的表格同样显示「函数个数」列。
 
 ## 使用
 
 ```powershell
-cd "E:\我的项目\code-stats"
+cd "my-projects\code-stats"
 python -m code_stats --course "D:\tcase1\testcase1"
 ```
 
